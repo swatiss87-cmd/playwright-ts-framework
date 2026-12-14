@@ -3,7 +3,7 @@ import { test, expect } from '../fixtures/pages';
 test('valid user logs in', async({loginPage,page})=>{
 
     
-    await loginPage.goto('/');
+    await loginPage.goto();
     await loginPage.login(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
@@ -11,14 +11,14 @@ test('valid user logs in', async({loginPage,page})=>{
 
 test('locked out user', async({loginPage, page})=>{
 
-    await loginPage.goto('/');
-    await loginPage.login(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
+    await loginPage.goto();
+    await loginPage.login('locked_out_user', process.env.SAUCE_PASSWORD);
      await expect(page.getByRole("alert")).toContainText("locked out");
 });
 
 test('add to card test', async({loginPage, inventoryPage, page})=>{
 
-    await loginPage.goto('/');
+    await loginPage.goto();
     await loginPage.login(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
@@ -28,7 +28,7 @@ test('add to card test', async({loginPage, inventoryPage, page})=>{
 
 test('sort by price test', async({loginPage, inventoryPage, page})=>{
 
-    await loginPage.goto('/');
+    await loginPage.goto();
     await loginPage.login(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
@@ -41,7 +41,7 @@ test('sort by price test', async({loginPage, inventoryPage, page})=>{
 
 test('add an item', async({loginPage, inventoryPage, cartPage, checkoutPage, page})=>{
 
-    await loginPage.goto('/');
+    await loginPage.goto();
     await loginPage.login(process.env.SAUCE_USER, process.env.SAUCE_PASSWORD);
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
