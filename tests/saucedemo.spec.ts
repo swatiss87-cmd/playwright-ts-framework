@@ -68,7 +68,7 @@ test('add an item', async({page})=>{
     await expect(page.getByTestId("shopping-cart-badge")).toHaveText("1");
     await page.getByTestId("shopping-cart-badge").click();
     await expect(page).toHaveURL(/cart/);
-await expect(page.getByTestId("cart-list").getByTestId("inventory-item-name")).toHaveText(["Sauce Labs Fleece Jacket"]);
+   await expect(page.getByTestId("cart-list").getByTestId("inventory-item-name")).toHaveText(["Sauce Labs Fleece Jacket"]);
     await page.getByRole("button", {name : "Checkout"}).click();
     await expect(page.getByTestId("title")).toBeVisible();
     await page.getByPlaceholder("First Name").fill("Standard");
