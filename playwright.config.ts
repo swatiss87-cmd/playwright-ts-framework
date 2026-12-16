@@ -41,9 +41,11 @@ projects: [
     { name: 'setup', testMatch: /.*\.setup\.js/ },
     {
       name: 'chromium',
+      testIgnore: /api\.spec\.js/,
       use: { ...devices['Desktop Chrome'], storageState: '.auth/user.json' },
       dependencies: ['setup'],
     },
+    { name: 'api', testMatch: /api\.spec\.js/ },
   ],
 
   /* Run your local dev server before starting the tests */

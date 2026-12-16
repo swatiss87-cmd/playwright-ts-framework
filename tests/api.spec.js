@@ -102,7 +102,7 @@ test('A3 get a token and update a booking', { tag: '@api' }, async ({ request })
     // the PUT from the lesson, then check status 200 and firstname 'Changed'
 
     const update = await request.put(API + '/booking/' + id , { 
-        headers : { cookie : 'token = ' + token },
+        headers : { cookie : 'token=' + token },
         data : { ...newBooking, firstname : 'Changed' },
      });
 
@@ -119,7 +119,7 @@ test('delete then prove it gone', {tag : '@api'}, async({request})=>{
     const id = await test.step('get booking id', ()=> getId(request));
 
     await test.step('delete booking', async() =>{
-    const removed =  await request.delete(API +'/booking/' + id, {headers : {cookie : 'token = '+ token}} );
+    const removed =  await request.delete(API +'/booking/' + id, {headers : {cookie : 'token='+ token}} );
     expect(removed.status()).toBe(201);
     const response = await request.get(API + '/booking/' + id);
     expect(response.status()).toBe(404);

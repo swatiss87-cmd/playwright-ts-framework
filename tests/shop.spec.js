@@ -17,7 +17,7 @@ test('sort by price test',{tag:'@smoke'}, async({loginPage, inventoryPage, page}
     await expect(page).toHaveURL(/inventory/);
     await expect(page.getByText("Products")).toBeVisible();
     await inventoryPage.sortBy("lohi");
-  //  const prices = await inventoryPage.getPrices();
+    const prices = await inventoryPage.getPrices();
     console.log(prices);
     const sortedPrices = [...prices].sort((a,b)=>a-b);
     await expect(sortedPrices).toEqual(prices);
