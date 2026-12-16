@@ -9,6 +9,10 @@ export class InventoryPage {
     this.cartLink = page.getByTestId("shopping-cart-link");
   }
 
+  async goto() {
+    await this.page.goto('/inventory.html');
+  }
+  
   async addToCart(productName) {
 
     await this.page.getByTestId("inventory-item").filter({hasText :productName}).getByRole("button", {name :'Add to cart'}).click();
