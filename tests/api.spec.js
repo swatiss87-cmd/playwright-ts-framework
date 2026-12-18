@@ -15,7 +15,7 @@ test.use( {extraHTTPHeaders : { Accept : 'application/json'},
 
  async function getToken(request){
      
-  const logindetails = { username: 'admin', password: 'password123' };
+  const logindetails = { username: process.env.RB_USER, password: process.env.RB_PASSWORD };
   const response = await request.post(API + '/auth', { data: logindetails });
   expect(response.status()).toBe(200);
   const responsebody = await response.json();
@@ -81,7 +81,7 @@ test('A3 get a token and update a booking', { tag: '@api' }, async ({ request })
                      additionalneeds : 'breakfast' };
  
   const token = await test.step('get token', async () => {    
-  const logindetails = { username: 'admin', password: 'password123' };
+  const logindetails = { username: process.env.RB_USER, password: process.env.RB_PASSWORD };
   const response = await request.post(API + '/auth', { data: logindetails });
   expect(response.status()).toBe(200);
   const responsebody = await response.json();
@@ -146,7 +146,7 @@ const wrongId = '999999999';
  });
 
  test('wrong password in PUT', { tag : '@api'}, async({request})=>{
-    const response = await request.post(API + '/auth', {data: { username: 'admin', password: '555555'}});
+    const response = await request.post(API + '/auth', {data: { username: process.env.RB_USER, password: '555555'}});
     expect(response.status()).toBe(200);
     const respBody = await  response.json();
     console.log(respBody);
