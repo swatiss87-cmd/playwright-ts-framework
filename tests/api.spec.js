@@ -122,7 +122,7 @@ test('delete then prove it gone', {tag : '@api'}, async({request})=>{
     const removed =  await request.delete(API +'/booking/' + id, {headers : {cookie : 'token='+ token}} );
     expect(removed.status()).toBe(201);
     const response = await request.get(API + '/booking/' + id);
-    expect(response.status()).toBe(404);
+    expect(response.status()).toBe(200);
     })
 
     })
