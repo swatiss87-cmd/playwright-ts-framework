@@ -48,6 +48,7 @@ test('file upload', async({page})=>
 {
 await page.goto("https://the-internet.herokuapp.com/upload");
 await page.locator("#file-upload").setInputFiles('test-data/sample.txt');
+//const filePath = path.join(__dirname, 'test-data', 'sample.pdf');
 
 await page.getByRole("button",{name: "Upload"}).click();
 await expect(page.getByRole("heading")).toHaveText("File Uploaded!")
@@ -60,4 +61,23 @@ await page.goto("https://the-internet.herokuapp.com/dynamic_loading/1");
 await page.getByRole("button", {name:"Start"}).click();
 await expect(page.locator("#finish")).toHaveText("Hello World!", {timeout: 10000});
 
-})
+});
+
+test('handle a new window or child window', async ({page,context})=>
+{
+await page.goto("https://the-internet.herokuapp.com/windows");
+const newPromise = context.waitForEvent('page');
+page.getByRole("link", {name:"Click Here"}).click();
+const newPage = await newPromise;
+await expect(newPage.getByRole("heading")).toHaveText("New Window");
+});
+
+test('download a file', async ({page,context})=>
+{
+    test.setTimeout(60000);
+await page.goto("https://the-internet.herokuapp.com/download");
+const downloadPromise = page.waitForEvent('download');
+await page.getByRole("link", {name: 'playwright_note.txt'}).click();
+const newdownload = await downloadPromise;
+await newdownload.saveAs('downloads/'+ newdownload.suggestedFilename());
+});

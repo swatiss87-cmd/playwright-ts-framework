@@ -34,7 +34,7 @@ test.use( {extraHTTPHeaders : { Accept : 'application/json'},
  }
 
                 
-test('A1 get all bookings', {tag:'@api'}, async ({request})=>{
+test('A1 get all bookings',{tag : '@api'}, async ({request})=>{
     const response = await request.get(API + '/booking');
      expect(response.status()).toBe(200);
     const bookings =  await response.json() ;
